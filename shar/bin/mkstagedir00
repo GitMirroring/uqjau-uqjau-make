@@ -1,0 +1,23 @@
+#!/bin/bash -eu
+
+# ======================================================================
+# SYNOPSIS: Copy files on commandline to new tempdir. As part of copy
+# the destination file should be renamed, by remove the part of their
+# filename that matches the regex:
+# 
+#    ,.*,
+#
+# Finally, echo the tempdir pathname to STDOUT.
+# ======================================================================
+
+ourname=${0##*/}
+
+TMPDIR=$(mktemp -d ~/tmp/$ourname.XXXX)
+
+for f ;do
+    basename=${f##*/}
+    dest=${basename/,*,/}
+    (set -x;cp -p "$f" $TMPDIR/"$dest")
+done
+
+echo $TMPDIR
